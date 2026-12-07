@@ -1,0 +1,50 @@
+/* Dodatki do wersji opublikowanej: proste podstrony (polityka, dziękuję, 404) i kolory banera cookies.
+   Reszta stylów pochodzi z wersji roboczej (kit.css + style wpisane w stronę). */
+
+/* ---------- proste podstrony ---------- */
+.page-hero.solo { min-height: 78svh; display: grid; align-content: center; }
+.prose { max-width: 50rem; }
+.prose h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin-top: 2.6rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3 { margin-top: 1.8rem; }
+.prose p, .prose ul { margin-top: .9rem; }
+.prose ul { list-style: disc; padding-left: 1.3rem; }
+.prose li + li { margin-top: .4rem; }
+.prose a { color: var(--white); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: .2em; overflow-wrap: anywhere; }
+.prose code { font-size: .92em; background: var(--alt); padding: .1em .35em; border-radius: 3px; }
+
+/* ---------- baner cookies (orestbida/CookieConsent) w kolorach strony ---------- */
+:root {
+    --cc-font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+    --cc-bg: #fff;
+    --cc-primary-color: #12343c;
+    --cc-secondary-color: #3d555a;
+    --cc-btn-primary-bg: #1b4853;
+    --cc-btn-primary-color: #fff;
+    --cc-btn-primary-border-color: #1b4853;
+    --cc-btn-primary-hover-bg: #12363f;
+    --cc-btn-primary-hover-color: #fff;
+    --cc-btn-primary-hover-border-color: #12363f;
+    --cc-btn-secondary-bg: #f4f8f7;
+    --cc-btn-secondary-color: #12343c;
+    --cc-btn-secondary-border-color: #d3dcdb;
+    --cc-btn-secondary-hover-bg: #e7efee;
+    --cc-btn-secondary-hover-color: #12343c;
+    --cc-btn-secondary-hover-border-color: #d3dcdb;
+    --cc-separator-border-color: #d3dcdb;
+    --cc-toggle-on-bg: #1b4853;
+    --cc-toggle-off-bg: #b5c4c6;
+    --cc-cookie-category-block-bg: #f4f8f7;
+    --cc-cookie-category-block-border: #d3dcdb;
+    --cc-cookie-category-block-hover-bg: #e7efee;
+    --cc-overlay-bg: rgba(18, 54, 63, .45);
+    --cc-link-color: #12343c;
+    --cc-footer-bg: #f4f8f7;
+    --cc-footer-color: #5b7379;
+    --cc-footer-border-color: #d3dcdb;
+}
+#cc-main .cm, #cc-main .pm { border-radius: 4px; }
+#cc-main .cm__btn, #cc-main .pm__btn { border-radius: 3px; font-weight: 600; }
+#cc-main .cm__title, #cc-main .pm__title { font-family: 'Urbanist', system-ui, sans-serif; font-weight: 600; }
+/* na telefonie baner siedzi nad dolnym paskiem z telefonem i przyciskiem rozmowy */
+@media (max-width: 900px) { .has-mbar #cc-main .cm { margin-bottom: 4.2rem; } }

@@ -5,3 +5,8 @@ __pycache__/
 .claude/settings.local.json
 Thumbs.db
 .DS_Store
+wersje/
+materialy/
+docs/warianty/
+docs/img/michal-sztabkowski-sylwetka.webp
+docs/img/michal-sztabkowski-wyciety.webp

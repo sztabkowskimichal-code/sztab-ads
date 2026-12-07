@@ -1,5 +1,24 @@
 # Historia działań - SztabAds
 
+## 2026-12-07 - Publikacja nowej wersji strony (S3 mieszana)
+
+**Decyzje Michała:** publikujemy wersję roboczą `docs/warianty/s3m` jako one page + podstrona `/ai/`; stare podstrony usunięte; indeksowanie włączone.
+
+**Co zrobione:**
+- `build.py` przepisany: składa stronę do publikacji z wersji roboczej (dokłada GTM, Consent Mode, baner cookies, canonical/OG/schema, usuwa przełącznik wersji i zakomentowane fragmenty), kopiuje zasoby i zapisuje kopię źródeł w `src/zrodlo/`.
+- Polityka prywatności, "dziękuję" i 404 przeniesione do nowego wyglądu (`docs/css/extra.css`).
+- Usunięte: podstrony usługi, o mnie, proces, realizacje, cennik, kontakt; stary layout, `style.css`, `menu.js`. Niezacommitowana wersja v2 zarchiwizowana w `wersje/sztab-ads_v2/`.
+- `docs/warianty/` wyłączone z repo (`.gitignore`).
+- Linki: "Pełny opis usług" -> `#uslugi`, stopka -> sekcje, schowane przyciski "Dowiedz się więcej" i pozycja "Kalendarz".
+- `INDEXING = True`: robots.txt Allow, sitemap.xml (strona główna, /ai/, polityka).
+
+**Do zrobienia:**
+- Rekordy DNS na domeny.tv (jak niżej) - domena 07.12.2026 nadal wskazywała parking 185.221.110.23.
+- Po propagacji: wymusić HTTPS (`gh api -X PUT repos/sztabkowskimichal-code/sztab-ads/pages -F https_enforced=true`), test strony i formularza na żywo.
+- Link do kalendarza rozmów, podstrony usług i rodzajów kampanii.
+
+---
+
 ## 2026-10-20/21 - Migracja z WordPressa na stronę statyczną (GitHub Pages)
 
 **Powód:** domena sztab-ads.pl wygasła, hosting hosting24.pl nieopłacony, SSL (darmowy 90 dni) wygasł. WordPress nie był do niczego potrzebny.
