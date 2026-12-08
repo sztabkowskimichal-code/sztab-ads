@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Urbanist:wght@300..700&display=swap">
-<link rel="stylesheet" href="/css/kit.css?v=1796683836">
+<link rel="stylesheet" href="/css/kit.css?v=1796749083">
 <script>if (!/[?&]static/.test(location.search)) document.documentElement.classList.add('js');</script>
 <style>
 /* S3 mieszana - wersja robocza (ciemne hero i zakończenie, jasny środek). Powstała z S3, od 05.12.2026 edytowana ręcznie.
@@ -81,8 +81,12 @@ svg.i { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: current
 .more:hover { color: var(--brass); }
 .more .k-ico { width: 1.15rem; height: 1.15rem; }
 
-.top { position: fixed; inset: 0 0 auto; z-index: 50; padding: 1.2rem 0; transition: background-color .3s, padding .3s; }
-.top.stuck { background: rgba(18, 54, 63, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: .6rem 0; }
+.top { position: fixed; inset: 0 0 auto; z-index: 50; padding: 1.2rem 0; transition: padding .3s; }
+/* Tło z rozmyciem siedzi na ::before, nie na samym .top - backdrop-filter na .top zamykałby w nagłówku
+   pełnoekranowe menu mobilne (position: fixed liczyłoby się wtedy od nagłówka, nie od ekranu). */
+.top::before { content: ''; position: absolute; inset: 0; z-index: -2; background: rgba(18, 54, 63, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.top.stuck { padding: .6rem 0; }
+.top.stuck::before { opacity: 1; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .logo { font-size: 1.45rem; font-weight: 600; color: var(--white); text-decoration: none; letter-spacing: -.01em; }
 .logo { display: inline-flex; align-items: center; }
@@ -593,7 +597,7 @@ blockquote { font-weight: 600; }
 .why p { padding: .7rem 0 0; max-width: 34em; font-size: .98rem; font-weight: 400; line-height: 1.55; color: var(--mist); }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
-<link rel="stylesheet" href="/css/extra.css?v=1796683836">
+<link rel="stylesheet" href="/css/extra.css?v=1796749083">
 </head>
 <body class="has-mbar">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KR2CGSWQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -855,8 +859,8 @@ blockquote { font-weight: 600; }
     <a href="tel:+48517308750"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>Zadzwoń</a>
     <a href="#kontakt">Umów bezpłatną rozmowę</a>
 </div>
-<script src="/js/site.js?v=1796683836"></script>
-<script src="/js/form.js?v=1796683836"></script>
+<script src="/js/site.js?v=1796749083"></script>
+<script src="/js/form.js?v=1796749083"></script>
 <script>
 /* usługi: najechanie, fokus albo kliknięcie nazwy pokazuje jej opis */
 document.querySelectorAll('[data-svc] > li').forEach(function (li, i, all) {
@@ -923,6 +927,6 @@ document.querySelectorAll('[data-stage]').forEach(function (st) {
 });
 </script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
-<script defer src="/js/consent.js?v=1796683836"></script>
+<script defer src="/js/consent.js?v=1796749083"></script>
 </body>
 </html>
