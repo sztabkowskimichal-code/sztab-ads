@@ -11,7 +11,7 @@
     function ico(id, cls) { return '<svg class="k-ico' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="' + A + 'logos.svg#' + id + '"/></svg>'; }
 
     /* ---------- szablony ---------- */
-    var WORDS = ['meble na wymiar kraków', 'hurtownia bhp', 'sukienka na wesele', 'szkolenie z excela online', 'serwis klimatyzacji gdańsk'];
+    var WORDS = ['meble na wymiar kraków', 'hurtownia bhp', 'klimatyzacja z montażem', 'sprzątanie gdańsk', 'depilacja laserowa wrocław'];
     function serp() {
         return '<div class="k-serp" aria-hidden="true"><div class="k-q">' + ico('g') + '<span class="k-typed">' + WORDS[0] + '</span><i class="k-caret"></i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg></div>' +
             '<div class="k-ad"><small>Sponsorowane</small><div class="k-site"><i>T</i><span>Twoja firma<br><em>www.twojafirma.pl</em></span></div><span class="k-title">Twoja oferta, dokładnie wtedy, gdy klient jej szuka</span><p>Reklama wyświetla się osobom, które wpisują hasła związane z tym, co sprzedajesz.</p><ul class="k-links"><li>Oferta</li><li>Cennik</li><li>Kontakt</li></ul></div>' +
