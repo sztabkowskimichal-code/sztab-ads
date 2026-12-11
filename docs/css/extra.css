@@ -47,4 +47,3 @@
 #cc-main .cm__btn, #cc-main .pm__btn { border-radius: 3px; font-weight: 600; }
 #cc-main .cm__title, #cc-main .pm__title { font-family: 'Urbanist', system-ui, sans-serif; font-weight: 600; }
 /* na telefonie baner siedzi nad dolnym paskiem z telefonem i przyciskiem rozmowy */
-@media (max-width: 900px) { .has-mbar #cc-main .cm { margin-bottom: 4.2rem; } }

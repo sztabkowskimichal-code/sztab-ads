@@ -22,7 +22,7 @@
         disablePageInteraction: false,
         cookie: { name: 'cc_cookie', expiresAfterDays: 182 },
         guiOptions: {
-            consentModal: { layout: 'cloud', position: 'bottom center', equalWeightButtons: false, flipButtons: true },
+            consentModal: { layout: 'box', position: 'middle center', equalWeightButtons: false, flipButtons: true },
             preferencesModal: { layout: 'box', equalWeightButtons: false, flipButtons: true }
         },
         onFirstConsent: updateGtagConsent,
@@ -41,7 +41,6 @@
                         title: 'Ta strona używa plików cookies',
                         description: 'Korzystam z plików cookies, żeby mierzyć ruch na stronie (Google Analytics) i oceniać skuteczność reklam. Możesz zaakceptować wszystkie albo wybrać, na co się zgadzasz.',
                         acceptAllBtn: 'Akceptuję wszystkie',
-                        acceptNecessaryBtn: 'Tylko niezbędne',
                         showPreferencesBtn: 'Ustawienia',
                         footer: '<a href="/polityka-prywatnosci/">Polityka prywatności</a>'
                     },

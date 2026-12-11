@@ -69,6 +69,14 @@
         var loop = ul.parentNode.classList.contains('k-marq') && !calm;
         ul.innerHTML = html + (loop ? html.replace(/<li>/g, '<li aria-hidden="true">') : '');
         if (!loop) ul.parentNode.classList.remove('k-marq');
+        /* Na telefonie pasek nie startuje od Google Ads przy lewej krawędzi (znikało po sekundzie), tylko tak,
+           żeby Google Ads było od razu widoczne przy prawej krawędzi i przejechało całą szerokość ekranu. */
+        if (loop && matchMedia('(max-width: 900px)').matches) {
+            var first = ul.firstElementChild, half = ul.offsetWidth / 2, box = ul.parentNode.clientWidth;
+            var dur = parseFloat(getComputedStyle(ul).animationDuration) || 46;
+            var x = box * .93 - (first.offsetWidth - parseFloat(getComputedStyle(first).paddingRight)) - 8; /* 7% z prawej to wygaszenie krawędzi */
+            if (half > 0 && x > 0 && x < half) ul.style.animationDelay = (-(half - x) / half * dur).toFixed(2) + 's';
+        }
     });
 
     /* ---------- pisanie hasła w wyszukiwarce ---------- */
