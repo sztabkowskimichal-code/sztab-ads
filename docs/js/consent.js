@@ -41,8 +41,7 @@
                         title: 'Ta strona używa plików cookies',
                         description: 'Korzystam z plików cookies, żeby mierzyć ruch na stronie (Google Analytics) i oceniać skuteczność reklam. Możesz zaakceptować wszystkie albo wybrać, na co się zgadzasz.',
                         acceptAllBtn: 'Akceptuję wszystkie',
-                        showPreferencesBtn: 'Ustawienia',
-                        footer: '<a href="/polityka-prywatnosci/">Polityka prywatności</a>'
+                        showPreferencesBtn: 'Ustawienia'
                     },
                     preferencesModal: {
                         title: 'Ustawienia cookies',
@@ -79,7 +78,7 @@
                             },
                             {
                                 title: 'Więcej informacji',
-                                description: 'Szczegóły znajdziesz w <a href="/polityka-prywatnosci/">polityce prywatności</a>. Pytania: <a href="mailto:sztabkowski.michal@gmail.com">sztabkowski.michal@gmail.com</a>.'
+                                description: 'Szczegóły znajdziesz w <a href="/polityka-prywatnosci/">polityce prywatności</a>.'
                             }
                         ]
                     }
