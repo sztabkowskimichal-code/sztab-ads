@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot-Image
+Disallow: /img/wyciety-rece.webp
+Disallow: /img/michal-sztabkowski-portret.jpg
+Disallow: /img/michal-sztabkowski-sylwetka.webp
+Disallow: /img/michal-sztabkowski-wyciety.webp
+
 Sitemap: https://sztab-ads.pl/sitemap.xml

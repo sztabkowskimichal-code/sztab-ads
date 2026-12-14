@@ -33,7 +33,7 @@ PROTO = OUT / "warianty" / "s3m"
 ASSETS = OUT / "warianty" / "assets"
 BASE_URL = "https://sztab-ads.pl"
 GTM_ID = "GTM-KR2CGSWQ"
-OG_IMAGE = BASE_URL + "/img/michal-sztabkowski-portret.jpg"
+OG_IMAGE = BASE_URL + "/img/foto-biuro.webp"
 DRAFT_TITLE_PREFIX = "S3 mieszana - "
 
 SCHEMA = {
@@ -254,6 +254,11 @@ def build():
         encoding="utf-8",
     )
     robots_txt = "User-agent: *\n" + ("Allow: /\n" if INDEXING else "Disallow: /\n")
+    # Zdjęcia, których Michał nie chce jako miniatury w Google (dozwolone tylko foto-biuro.webp)
+    robots_txt += "\nUser-agent: Googlebot-Image\n" + "".join(
+        f"Disallow: /img/{n}\n" for n in (
+            "wyciety-rece.webp", "michal-sztabkowski-portret.jpg",
+            "michal-sztabkowski-sylwetka.webp", "michal-sztabkowski-wyciety.webp"))
     if INDEXING:
         robots_txt += f"\nSitemap: {BASE_URL}/sitemap.xml\n"
     (OUT / "robots.txt").write_text(robots_txt, encoding="utf-8")
