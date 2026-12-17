@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Urbanist:wght@300..700&display=swap">
-<link rel="stylesheet" href="/css/kit.css?v=1797466533">
+<link rel="stylesheet" href="/css/kit.css?v=1797466990">
 <script>if (!/[?&]static/.test(location.search)) document.documentElement.classList.add('js');</script>
 <style>
 /* S3 mieszana - wersja robocza (ciemne hero i zakończenie, jasny środek). Powstała z S3, od 05.12.2026 edytowana ręcznie.
@@ -641,9 +641,18 @@ blockquote { font-weight: 600; }
     .js .acc .cp:not(.open) .cp-head button:hover .cp-tog { border-color: rgba(18, 52, 60, .3); color: var(--white); }
     .js .acc .cp.open .cp-body { padding: 1.3rem 0 1.6rem; }
 }
+
+/* telefon (17.12.2026): mniejsze zdjęcie w "O mnie", spokojniejsze menu, "Umów rozmowę" w menu jako zwykła pozycja (CTA jest w dolnej belce) */
+@media (max-width: 900px) {
+    .about figure { width: min(100%, 18rem); margin: 0 auto; aspect-ratio: 4 / 3.9; border-radius: 4px; } /* ten sam kadr co wcześniej, tylko mniejsze */
+    .nav { justify-content: flex-start; padding-top: 5.5rem; }
+    .nav a:not(.btn), .nav .btn { display: block; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 1.3rem; font-weight: 500; letter-spacing: -.01em; padding: .95rem 0; border: 0; }
+    .nav li:last-child { border-top: 1px solid var(--hair); margin-top: 0; }
+    .nav .btn { width: auto; min-height: 0; background: none; color: var(--white); text-align: left; border-radius: 0; box-shadow: none; }
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
-<link rel="stylesheet" href="/css/extra.css?v=1797466533">
+<link rel="stylesheet" href="/css/extra.css?v=1797466990">
 </head>
 <body class="has-mbar">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KR2CGSWQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -837,7 +846,7 @@ blockquote { font-weight: 600; }
     <div class="wrap">
         <div class="head rv"><h2>Sprawdźmy, czy do siebie pasujemy</h2><p>Dobra współpraca działa w obie strony. Zanim zaczniemy, wolę uczciwie powiedzieć, komu pomagam najlepiej.</p></div>
         <div class="fit">
-            <div class="rv"><h3>Dobrze się dogadamy, jeśli</h3><ul>
+            <div class="rv"><h3>Dobrze się dogadamy, jeśli:</h3><ul>
                 <li>prowadzisz sklep internetowy albo firmę usługową i chcesz zacząć się reklamować</li>
                 <li>masz kampanie, ale nie przynoszą one oczekiwanych wyników albo nie masz pewności, czy liczby w raportach są prawdziwe</li>
                 <li><div>posiadasz sprawną stronę internetową, która dobrze opisuje Twoje produkty lub usługi
@@ -848,7 +857,7 @@ blockquote { font-weight: 600; }
                 <li>stawiasz na rozwój i skalowanie działań</li>
                 <li>zależy Ci na stałym kontakcie z kimś, kto osobiście prowadzi Twoje konto</li>
             </ul></div>
-            <div class="rv" style="--d:.1s"><h3>Raczej nie, jeśli</h3><ul>
+            <div class="rv" style="--d:.1s"><h3>Raczej nie, jeśli:</h3><ul>
                 <li>szukasz jednej osoby do całego marketingu: social mediów, SEO i budowy strony</li>
                 <li>oczekujesz gwarancji wyniku albo efektów w tydzień</li>
                 <li>chcesz, żeby kampanie po prostu chodziły, bez rozmowy o marżach i celach</li>
@@ -864,7 +873,7 @@ blockquote { font-weight: 600; }
     <div class="wrap faq">
         <h2 class="rv">Częste pytania</h2>
         <div class="rv">
-            <details><summary>Czy konto reklamowe będzie należeć do mnie?</summary><p>Tak. Konto jest Twoje, masz do niego pełny dostęp i zostaje u Ciebie także po zakończeniu współpracy.</p></details>
+            <details><summary>Czy konto reklamowe będzie należeć do mnie?</summary><p>Tak. Konto jest Twoje, masz do niego pełny dostęp i zostaje u Ciebie także w przypadku zakończenia współpracy.</p></details>
             <details><summary>Ile kosztuje współpraca?</summary><p>Wycenę podaję po rozmowie, bo zakres pracy zależy od wielkości firmy i od tego, czy zaczynamy od nowego konta, czy od istniejącego. Rozliczam się stałą opłatą miesięczną, nie procentem od budżetu.</p></details>
             <details><summary>Mam już kampanie. Od czego zaczynasz?</summary><p>Od dokładnego audytu i analizy danych historycznych. Równolegle - weryfikacja pomiarów. Następnie przechodzę do optymalizacji, maksymalizując to, co daje efekty, a wycinając to, co przepala budżet reklamowy. Jednocześnie szukam niewykorzystanych szans.</p></details>
             <details><summary>Z jakimi budżetami pracujesz?</summary><p>Prowadzę konta z budżetami od 1500 zł do 50 tys. zł miesięcznie.</p></details>
@@ -905,8 +914,8 @@ blockquote { font-weight: 600; }
     <a href="tel:+48517308750"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>Zadzwoń</a>
     <a href="#kontakt">Umów bezpłatną rozmowę</a>
 </div>
-<script src="/js/site.js?v=1797466533"></script>
-<script src="/js/form.js?v=1797466533"></script>
+<script src="/js/site.js?v=1797466990"></script>
+<script src="/js/form.js?v=1797466990"></script>
 <script>
 /* usługi: najechanie, fokus albo kliknięcie nazwy pokazuje jej opis */
 document.querySelectorAll('[data-svc] > li').forEach(function (li, i, all) {
@@ -991,6 +1000,6 @@ document.querySelectorAll('[data-stage]').forEach(function (st) {
 });
 </script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
-<script defer src="/js/consent.js?v=1797466533"></script>
+<script defer src="/js/consent.js?v=1797466990"></script>
 </body>
 </html>
