@@ -625,6 +625,14 @@ blockquote { font-weight: 600; }
 /* branże (17.12.2026): nazwy branż w tym samym stylu co nagłówki zasad, usług i kampanii */
 .inds .ind dt { font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; margin-bottom: .45rem; }
 @media (max-width: 900px) { .inds .ind dt { font-size: 1.25rem; font-weight: 600; } }
+
+/* 17.12.2026: tło sekcji "Zasady, których się trzymam" jak zeszyt w kratkę */
+#jak-pracuje { background-color: #f7faf9; background-image: linear-gradient(rgba(27, 88, 102, .065) 1px, transparent 1px), linear-gradient(90deg, rgba(27, 88, 102, .065) 1px, transparent 1px); background-size: 24px 24px; background-position: center top; }
+@media (max-width: 900px) {
+    /* na kratce poziome kreski między zasadami wyglądały jak pogrubione linie zeszytu - zamiast nich sam odstęp */
+    #jak-pracuje .band .rules li, #jak-pracuje .rules li, #jak-pracuje .rules li:last-child { border: 0; padding: 0; }
+    #jak-pracuje .rules { gap: 1.9rem; margin-top: .6rem; }
+}
 </style>
 </head>
 <body class="has-mbar">
