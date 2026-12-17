@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Urbanist:wght@300..700&display=swap">
-<link rel="stylesheet" href="/css/kit.css?v=1797465058">
+<link rel="stylesheet" href="/css/kit.css?v=1797466205">
 <script>if (!/[?&]static/.test(location.search)) document.documentElement.classList.add('js');</script>
 <style>
 /* S3 mieszana - wersja robocza (ciemne hero i zakończenie, jasny środek). Powstała z S3, od 05.12.2026 edytowana ręcznie.
@@ -597,9 +597,17 @@ blockquote { font-weight: 600; }
 .why summary::before { content: '?'; position: static; display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border: 1px solid currentColor; border-radius: 50%; background: none; font-size: .72rem; font-weight: 700; transform: none; transition: none; }
 .why summary::after { display: none; }
 .why p { padding: .7rem 0 0; max-width: 34em; font-size: .98rem; font-weight: 400; line-height: 1.55; color: var(--mist); }
+
+@media (max-width: 900px) {
+    /* rodzaje kampanii na telefonie (17.12.2026): nazwa kampanii mocniejsza (jak usługi i zasady), a zdanie-nagłówek pod podglądem reklamy i mniejsze - bez dwóch nagłówków pod rząd */
+    .cp-head b { font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+    .cp-vis { order: 1; margin: .5rem 0 1.5rem; }
+    .band .cp-title { order: 2; font-size: 1.35rem; font-weight: 500; line-height: 1.2; margin-bottom: .6rem; }
+    .cp-copy > :not(.cp-title) { order: 3; }
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
-<link rel="stylesheet" href="/css/extra.css?v=1797465058">
+<link rel="stylesheet" href="/css/extra.css?v=1797466205">
 </head>
 <body class="has-mbar">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KR2CGSWQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -861,8 +869,8 @@ blockquote { font-weight: 600; }
     <a href="tel:+48517308750"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>Zadzwoń</a>
     <a href="#kontakt">Umów bezpłatną rozmowę</a>
 </div>
-<script src="/js/site.js?v=1797465058"></script>
-<script src="/js/form.js?v=1797465058"></script>
+<script src="/js/site.js?v=1797466205"></script>
+<script src="/js/form.js?v=1797466205"></script>
 <script>
 /* usługi: najechanie, fokus albo kliknięcie nazwy pokazuje jej opis */
 document.querySelectorAll('[data-svc] > li').forEach(function (li, i, all) {
@@ -929,6 +937,6 @@ document.querySelectorAll('[data-stage]').forEach(function (st) {
 });
 </script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
-<script defer src="/js/consent.js?v=1797465058"></script>
+<script defer src="/js/consent.js?v=1797466205"></script>
 </body>
 </html>
