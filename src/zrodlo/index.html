@@ -594,6 +594,24 @@ blockquote { font-weight: 600; }
     .js .acc .cp, .js .acc .cp:last-of-type { border: 0; }
     .js .acc .cp.open .cp-body { padding: 2.2rem 0 0; }
 }
+
+/* rodzaje kampanii na telefonie (17.12.2026): lista rozwijana, ale nagłówki jako kafelki (jak kafelki na komputerze) - wyraźnie inaczej
+   niż lista "W czym mogę pomóc"; otwarta kampania to kafelek wypełniony kolorem, treść pod nim w pełnej szerokości */
+@media (max-width: 900px) {
+    .js .acc { counter-reset: cp; }
+    .js .acc .cp, .js .acc .cp:last-of-type { border: 0; }
+    .js .acc .cp + .cp { margin-top: .55rem; }
+    .js .acc .cp-head button { padding: .85rem 1rem .9rem; border: 1px solid rgba(18, 52, 60, .2); border-radius: 8px; background: rgba(255, 255, 255, .55); gap: .1rem 1rem; transition: background-color .25s, border-color .25s, color .25s; }
+    .js .acc .cp-head b::before { counter-increment: cp; content: counter(cp, decimal-leading-zero); display: block; margin-bottom: .1rem; font-size: .8rem; font-weight: 700; letter-spacing: 0; color: var(--brass); }
+    .js .acc .cp-tog { min-height: 0; width: 2.4rem; height: 2.4rem; padding: 0; justify-content: center; border-radius: 50%; border-color: rgba(18, 52, 60, .3); background: none; color: var(--white); }
+    .js .acc .cp-tog span { display: none !important; }
+    .js .acc .cp-tog i { width: .9rem; height: .9rem; }
+    .js .acc .cp.open .cp-head button { background: var(--brass); border-color: var(--brass); color: #fff; }
+    .js .acc .cp.open .cp-head b::before, .js .acc .cp.open .cp-head small { color: rgba(255, 255, 255, .78); }
+    .js .acc .cp.open .cp-tog, .js .acc .cp-head button:hover .cp-tog { background: none; border-color: rgba(255, 255, 255, .5); color: #fff; }
+    .js .acc .cp:not(.open) .cp-head button:hover .cp-tog { border-color: rgba(18, 52, 60, .3); color: var(--white); }
+    .js .acc .cp.open .cp-body { padding: 1.3rem 0 1.6rem; }
+}
 </style>
 </head>
 <body class="has-mbar">
@@ -944,7 +962,7 @@ document.querySelectorAll('[data-svc] > li').forEach(function (li, i, all) {
     });
     panels[0].parentNode.insertBefore(tabs, panels[0]);
     heads.forEach(function (b) { b.addEventListener('click', sync); });
-    if (!matchMedia('(max-width: 900px)').matches) set(0, true);
+    set(0, true); /* na komputerze i na telefonie (kafelki) zawsze widać jedną kampanię */
     sync();
 })();
 
