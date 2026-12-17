@@ -576,6 +576,24 @@ blockquote { font-weight: 600; }
     .band .cp-title { order: 2; font-size: 1.35rem; font-weight: 500; line-height: 1.2; margin-bottom: .6rem; }
     .cp-copy > :not(.cp-title) { order: 3; }
 }
+
+/* rodzaje kampanii na komputerze (17.12.2026): kafelki-zakładki zamiast listy rozwijanej - zawsze jedna kampania widoczna, bez zwijania;
+   wyraźnie inaczej niż lista "W czym mogę pomóc". Telefon bez zmian (lista rozwijana) */
+.cp-tabs { display: none; }
+@media (min-width: 901px) {
+    .js .acc .cp-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; margin-bottom: 1.2rem; }
+    .cp-tabs button { position: relative; display: grid; align-content: start; gap: .25rem; padding: 1.15rem 1.3rem 1.25rem; border: 1px solid rgba(18, 52, 60, .2); border-radius: 8px; background: rgba(255, 255, 255, .5); color: var(--white); text-align: left; transition: background-color .25s, border-color .25s, color .25s, transform .25s var(--ease), box-shadow .25s; }
+    .cp-tabs button:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 14px 28px -22px rgba(18, 52, 60, .5); }
+    .cp-tabs em { font-style: normal; font-size: .85rem; font-weight: 700; color: var(--brass); }
+    .cp-tabs b { font-size: 1.2rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+    .cp-tabs small { font-size: .92rem; color: var(--mist); }
+    .cp-tabs button.on { background: var(--brass); border-color: var(--brass); color: #fff; transform: none; box-shadow: none; }
+    .cp-tabs button.on em, .cp-tabs button.on small { color: rgba(255, 255, 255, .78); }
+    .cp-tabs button.on::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; margin-left: -9px; background: var(--brass); transform: rotate(45deg); border-radius: 0 0 3px 0; }
+    .js .acc .cp-head { display: none; }
+    .js .acc .cp, .js .acc .cp:last-of-type { border: 0; }
+    .js .acc .cp.open .cp-body { padding: 2.2rem 0 0; }
+}
 </style>
 </head>
 <body class="has-mbar">
@@ -909,7 +927,25 @@ document.querySelectorAll('[data-svc] > li').forEach(function (li, i, all) {
         });
     });
     box.classList.add('acc');
+    /* komputer: kafelki-zakładki nad treścią (na telefonie ukryte stylami) */
+    var tabs = document.createElement('div');
+    tabs.className = 'cp-tabs';
+    var sync = function () {
+        [].forEach.call(tabs.children, function (t, i) { var on = panels[i].classList.contains('open'); t.classList.toggle('on', on); t.setAttribute('aria-pressed', String(on)); });
+    };
+    panels.forEach(function (p, j) {
+        var t = document.createElement('button'), h = heads[j];
+        t.type = 'button';
+        t.innerHTML = '<em>0' + (j + 1) + '</em><b></b><small></small>';
+        t.querySelector('b').textContent = h.querySelector('b').textContent;
+        t.querySelector('small').textContent = h.querySelector('small').textContent;
+        t.addEventListener('click', function () { panels.forEach(function (q, i) { set(i, i === j); }); sync(); });
+        tabs.appendChild(t);
+    });
+    panels[0].parentNode.insertBefore(tabs, panels[0]);
+    heads.forEach(function (b) { b.addEventListener('click', sync); });
     if (!matchMedia('(max-width: 900px)').matches) set(0, true);
+    sync();
 })();
 
 /* podgląd reklam: ekrany (np. komputer i telefon; w zasięgu trzy miejsca emisji) zmieniają się co 3 sekundy */
