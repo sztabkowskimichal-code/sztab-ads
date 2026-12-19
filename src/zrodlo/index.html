@@ -957,9 +957,14 @@ blockquote { font-weight: 600; }
             var y = s.getBoundingClientRect().top, root = document.documentElement;
             root.style.overflowAnchor = 'none';
             items.forEach(function (x) { if (x !== d) x.open = false; });
-            /* zwinięcie pytania wyżej przesuwa treść, więc kliknięte pytanie zostaje w tym samym miejscu ekranu */
             var now = s.getBoundingClientRect().top;
-            if (now !== y) window.scrollBy({ top: now - y, behavior: 'instant' });
+            if (matchMedia('(max-width: 900px)').matches) {
+                /* telefon: zwinięcie pytania wyżej przesuwa treść, więc kliknięte pytanie zostaje w tym samym miejscu ekranu */
+                if (now !== y) window.scrollBy({ top: now - y, behavior: 'instant' });
+            } else if (now < 96) {
+                /* komputer: strona stoi w miejscu (bez podskoku ekranu), lista układa się na nowo; przewijam tylko wtedy, gdy kliknięte pytanie uciekłoby nad ekran */
+                window.scrollBy({ top: now - 96, behavior: 'smooth' });
+            }
             requestAnimationFrame(function () { requestAnimationFrame(function () { root.style.overflowAnchor = ''; }); });
         });
     });
