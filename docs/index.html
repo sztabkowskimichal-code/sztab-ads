@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Urbanist:wght@300..700&display=swap">
-<link rel="stylesheet" href="/css/kit.css?v=1797468430">
+<link rel="stylesheet" href="/css/kit.css?v=1797694327">
 <script>if (!/[?&]static/.test(location.search)) document.documentElement.classList.add('js');</script>
 <style>
 /* S3 mieszana - wersja robocza (ciemne hero i zakończenie, jasny środek). Powstała z S3, od 05.12.2026 edytowana ręcznie.
@@ -662,12 +662,26 @@ blockquote { font-weight: 600; }
     #jak-pracuje .band .rules li, #jak-pracuje .rules li, #jak-pracuje .rules li:last-child { border: 0; padding: 0; }
     #jak-pracuje .rules { gap: 1.9rem; margin-top: .6rem; }
 }
+/* 19.12.2026: tekst zasad pisany "w kratkach" jak w zeszycie. Kratka ma wysokość wiersza tekstu (--kr), a tło jest zaczepione
+   o początek listy zasad (nie o górę sekcji), więc trafia w wiersze niezależnie od wysokości nagłówka nad listą.
+   Rozmiary czcionek bez zmian; wiersz opisu 27,5 -> 28 px, odstępy między blokami zaokrąglone do pełnych kratek. */
+#jak-pracuje { --kr: 1.75rem; background-image: none; position: relative; isolation: isolate; overflow: hidden; overflow: clip; }
+#jak-pracuje .rules { position: relative; }
+#jak-pracuje .rules::before { content: ''; position: absolute; z-index: -1; inset: calc(var(--kr) * -80); pointer-events: none;
+    background-image: linear-gradient(rgba(27, 88, 102, .065) 1px, transparent 1px), linear-gradient(90deg, rgba(27, 88, 102, .065) 1px, transparent 1px);
+    background-size: var(--kr) var(--kr); background-position: -.175rem 0; } /* poziome linie wypadają między wierszami tekstu (tekst w środku kratki), pionowe tak, żeby ikona zasady siedziała w środku swojej kratki */
+#jak-pracuje .rules, #jak-pracuje .band .rules { row-gap: var(--kr); }
+#jak-pracuje .rules h3 { line-height: var(--kr); margin-bottom: 0; }
+#jak-pracuje .rules h3::before { margin-top: .175rem; }
+#jak-pracuje .rules p, #jak-pracuje .head p { line-height: var(--kr); }
+#jak-pracuje .head { margin-bottom: calc(var(--kr) * 2); }
+@media (max-width: 900px) { #jak-pracuje .rules { margin-top: 0; } }
 
 /* pytanie o kawę (17.12.2026): ikonka ziaren kawy za pytaniem */
 .coffee summary .beans { display: inline-block; width: 2.6em; height: 1.1em; margin-left: .45em; vertical-align: -.15em; } /* trzy ziarna po prawej stronie pytania */
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
-<link rel="stylesheet" href="/css/extra.css?v=1797468430">
+<link rel="stylesheet" href="/css/extra.css?v=1797694327">
 </head>
 <body class="has-mbar">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KR2CGSWQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -930,9 +944,27 @@ blockquote { font-weight: 600; }
     <a href="tel:+48517308750"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>Zadzwoń</a>
     <a href="#kontakt">Umów bezpłatną rozmowę</a>
 </div>
-<script src="/js/site.js?v=1797468430"></script>
-<script src="/js/form.js?v=1797468430"></script>
+<script src="/js/site.js?v=1797694327"></script>
+<script src="/js/form.js?v=1797694327"></script>
 <script>
+/* częste pytania: otwarte jest jedno pytanie naraz (jak w rodzajach kampanii) - otwarcie kolejnego zwija poprzednie */
+(function () {
+    var items = [].slice.call(document.querySelectorAll('.faq details'));
+    items.forEach(function (d) {
+        var s = d.querySelector('summary');
+        s.addEventListener('click', function () {
+            if (d.open) return; /* kliknięcie zwija to pytanie - reszty nie ruszam */
+            var y = s.getBoundingClientRect().top, root = document.documentElement;
+            root.style.overflowAnchor = 'none';
+            items.forEach(function (x) { if (x !== d) x.open = false; });
+            /* zwinięcie pytania wyżej przesuwa treść, więc kliknięte pytanie zostaje w tym samym miejscu ekranu */
+            var now = s.getBoundingClientRect().top;
+            if (now !== y) window.scrollBy({ top: now - y, behavior: 'instant' });
+            requestAnimationFrame(function () { requestAnimationFrame(function () { root.style.overflowAnchor = ''; }); });
+        });
+    });
+})();
+
 /* usługi: najechanie, fokus albo kliknięcie nazwy pokazuje jej opis */
 document.querySelectorAll('[data-svc] > li').forEach(function (li, i, all) {
     function on() { all.forEach(function (x) { x.classList.toggle('on', x === li); }); }
@@ -1016,6 +1048,6 @@ document.querySelectorAll('[data-stage]').forEach(function (st) {
 });
 </script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
-<script defer src="/js/consent.js?v=1797468430"></script>
+<script defer src="/js/consent.js?v=1797694327"></script>
 </body>
 </html>

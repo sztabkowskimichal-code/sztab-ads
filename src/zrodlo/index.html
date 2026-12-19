@@ -633,6 +633,20 @@ blockquote { font-weight: 600; }
     #jak-pracuje .band .rules li, #jak-pracuje .rules li, #jak-pracuje .rules li:last-child { border: 0; padding: 0; }
     #jak-pracuje .rules { gap: 1.9rem; margin-top: .6rem; }
 }
+/* 19.12.2026: tekst zasad pisany "w kratkach" jak w zeszycie. Kratka ma wysokość wiersza tekstu (--kr), a tło jest zaczepione
+   o początek listy zasad (nie o górę sekcji), więc trafia w wiersze niezależnie od wysokości nagłówka nad listą.
+   Rozmiary czcionek bez zmian; wiersz opisu 27,5 -> 28 px, odstępy między blokami zaokrąglone do pełnych kratek. */
+#jak-pracuje { --kr: 1.75rem; background-image: none; position: relative; isolation: isolate; overflow: hidden; overflow: clip; }
+#jak-pracuje .rules { position: relative; }
+#jak-pracuje .rules::before { content: ''; position: absolute; z-index: -1; inset: calc(var(--kr) * -80); pointer-events: none;
+    background-image: linear-gradient(rgba(27, 88, 102, .065) 1px, transparent 1px), linear-gradient(90deg, rgba(27, 88, 102, .065) 1px, transparent 1px);
+    background-size: var(--kr) var(--kr); background-position: -.175rem 0; } /* poziome linie wypadają między wierszami tekstu (tekst w środku kratki), pionowe tak, żeby ikona zasady siedziała w środku swojej kratki */
+#jak-pracuje .rules, #jak-pracuje .band .rules { row-gap: var(--kr); }
+#jak-pracuje .rules h3 { line-height: var(--kr); margin-bottom: 0; }
+#jak-pracuje .rules h3::before { margin-top: .175rem; }
+#jak-pracuje .rules p, #jak-pracuje .head p { line-height: var(--kr); }
+#jak-pracuje .head { margin-bottom: calc(var(--kr) * 2); }
+@media (max-width: 900px) { #jak-pracuje .rules { margin-top: 0; } }
 
 /* pytanie o kawę (17.12.2026): ikonka ziaren kawy za pytaniem */
 .coffee summary .beans { display: inline-block; width: 2.6em; height: 1.1em; margin-left: .45em; vertical-align: -.15em; } /* trzy ziarna po prawej stronie pytania */
@@ -933,6 +947,24 @@ blockquote { font-weight: 600; }
 <script src="/warianty/assets/site.js"></script>
 <script src="/js/form.js"></script>
 <script>
+/* częste pytania: otwarte jest jedno pytanie naraz (jak w rodzajach kampanii) - otwarcie kolejnego zwija poprzednie */
+(function () {
+    var items = [].slice.call(document.querySelectorAll('.faq details'));
+    items.forEach(function (d) {
+        var s = d.querySelector('summary');
+        s.addEventListener('click', function () {
+            if (d.open) return; /* kliknięcie zwija to pytanie - reszty nie ruszam */
+            var y = s.getBoundingClientRect().top, root = document.documentElement;
+            root.style.overflowAnchor = 'none';
+            items.forEach(function (x) { if (x !== d) x.open = false; });
+            /* zwinięcie pytania wyżej przesuwa treść, więc kliknięte pytanie zostaje w tym samym miejscu ekranu */
+            var now = s.getBoundingClientRect().top;
+            if (now !== y) window.scrollBy({ top: now - y, behavior: 'instant' });
+            requestAnimationFrame(function () { requestAnimationFrame(function () { root.style.overflowAnchor = ''; }); });
+        });
+    });
+})();
+
 /* usługi: najechanie, fokus albo kliknięcie nazwy pokazuje jej opis */
 document.querySelectorAll('[data-svc] > li').forEach(function (li, i, all) {
     function on() { all.forEach(function (x) { x.classList.toggle('on', x === li); }); }
